@@ -56,7 +56,7 @@ r.mi+=Mt(it,it.q);r.mm+=Mq(it);r.avm+=ta(Mq(it)-Mt(it,it.q));r.mk+=Mt(it,it.qa);
 Object.keys(r).forEach(k=>r[k]=ta(r[k]));
 return r}
 const fp=x=>fmt(x);
-const idBlock=p=>{const g=(l,v)=>v?`<div>${l} ${esc(v)}</div>`:"";return`<div style="font-size:12px;line-height:1.5"><div style="text-align:center;font-weight:700">République Algérienne Démocratique et Populaire</div>${g("",p.ent)}${g("Adresse :",p.adr)}${g("RC :",p.rc)}${g("NIF :",p.nif)}${g("NIS :",p.nis)}${g("N° d’article :",p.art)}${g("N° de compte :",(p.rib||"")+(p.bq?" · "+p.bq:""))}${g("Contrat n°",p.contrat)}${g("Objet :",p.objet)}${p.montant?g("Montant du contrat :",fmt(p.montant)+" DA"):""}${g("Doit à :",p.doit)}${g("Projet :",p.name)}</div>`};
+const idBlock=p=>{const g=(l,v)=>v?`<div>${l} ${esc(v)}</div>`:"";return`<div style="font-size:12px;line-height:1.5"><div style="text-align:center;font-weight:700">République Algérienne Démocratique et Populaire</div>${p.ent?`<div>Nom : ${esc(p.ent)}</div>`:""}${g("Adresse :",p.adr)}${g("RC :",p.rc)}${g("NIF :",p.nif)}${g("NIS :",p.nis)}${g("N° d’article :",p.art)}${g("N° de compte :",(p.rib||"")+(p.bq?" · "+p.bq:""))}${g("Contrat n°",p.contrat)}${g("Objet :",p.objet)}${p.montant?g("Montant du contrat :",fmt(p.montant)+" DA"):""}${g("Doit à :",p.doit)}</div>`};
 function sv(i,k,v){P().items[i].av[k]=v;go()}
 const L=(l,v,c)=>`<tr class="${c||""}"><td>${l}</td><td class="r">${v}</td></tr>`;
 const okTo=(p,m)=>{for(let k=1;k<m;k++)if(!(p.val&&p.val[k]))return false;return true};
@@ -80,9 +80,13 @@ function licSt(){const t=Date.now(),now=Math.max(t,LIC.ls||0);if(now-(LIC.ls||0)
 const v=LIC.code&&licCheck(LIC.name,LIC.code);
 if(v)return(!v.exp||now<v.exp+LIC_DAY)?{k:"actif",name:LIC.name,exp:v.exp,wm:false}:{k:"exp",name:LIC.name,exp:v.exp,wm:true};
 if(!LIC.ts)return{k:"none",wm:true};const left=LIC_TRIAL-Math.floor((now-LIC.ts)/LIC_DAY);return left>0?{k:"essai",left,wm:true}:{k:"fin",wm:true}}
+(()=>{const st=document.createElement("style");st.textContent='@media print{.np-prt{display:none!important}}th,h3,.card>b{visibility:visible!important}@media print{th,h3,.card>b{color:#000!important;visibility:visible!important}}';document.head.appendChild(st)})();
 (()=>{const st=document.createElement("style");st.textContent='@media print{body.wm::before{content:"VERSION D’ESSAI";position:fixed;top:38%;left:0;right:0;text-align:center;font-size:60px;font-weight:800;letter-spacing:2px;color:rgba(190,0,0,.16);transform:rotate(-28deg);z-index:9999;pointer-events:none;white-space:nowrap}}';document.head.appendChild(st)})();
 
 /* ===== Dossier (mode Entreprise) : l'OK est lié à la référence du projet, distinct des licences (autre empreinte) ===== */
 const dosHash=id=>h53(LIC_SECRET+"|DOSSIER|"+id).toString(36).toUpperCase().padStart(11,"0").slice(0,8);
 const dosCode=id=>{const c=dosHash(id);return c.slice(0,4)+"-"+c.slice(4)};
 const dosCheck=(id,code)=>{const c=String(code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");return/^[0-9]+(-[0-9]+)?$/.test(String(id))&&c.length==8&&c===dosHash(id)};
+/* ===== Impression : le montant en lettres reste avec les totaux du tableau (rétabli après l’impression) ===== */
+addEventListener("beforeprint",()=>{document.querySelectorAll("#v .card.sc>table").forEach(t=>{const p=t.nextElementSibling;if(!p||p.tagName!="P"||p.dataset.mv||!t.tBodies[0])return;const n=[...t.rows[0].cells].reduce((a,c)=>a+c.colSpan,0)||1,r=t.tBodies[0].insertRow(),c=r.insertCell();r.className="tot tx";c.colSpan=n;c.setAttribute("style","border:0!important;text-align:left;font-weight:400;padding:6px 0 0");c.innerHTML=p.innerHTML;p.style.display="none";p.dataset.mv="1"})});
+addEventListener("afterprint",()=>{document.querySelectorAll("#v tr.tx").forEach(r=>r.remove());document.querySelectorAll("#v p[data-mv]").forEach(p=>{p.style.display="";delete p.dataset.mv})});

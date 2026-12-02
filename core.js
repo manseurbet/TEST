@@ -34,7 +34,10 @@ const save=()=>{try{localStorage.setItem("archigest_dz",JSON.stringify(S));OK=tr
 const P=()=>S.projects.find(p=>p.id===S.cur);
 const lockSit=p=>{const d=(p&&p.dgdSit)||{},v=Object.keys((p&&p.dgdv)||{}).map(k=>d[k]||0);return v.length?Math.max(...v):0};
 const projLocked=p=>!!(p&&p.dgdv&&Object.keys(p.dgdv).length);
-const finAtt=p=>!!(p&&projLocked(p));
+/* Fin d’attachements : seulement après le DGD de clôture (avenant n°5). Après un avenant ordinaire, la saisie reste ouverte. */
+const finAtt=p=>!!(p&&p.dgdv&&p.dgdv[5]);
+/* Intitulé de la colonne « Marché » : « Marché + avenant n°… » après le dernier avenant ordinaire validé */
+const mLbl=p=>{const k=Object.keys((p&&p.dgdv)||{}).map(Number).filter(x=>x<5);return k.length?"Marché + avenant n°"+String(Math.max(...k)).padStart(2,"0"):"Marché"};
 function mk(name){return{id:Date.now(),name,moa:"",ent:"",gar:"caution",contrat:"",objet:"",montant:0,doit:"",adr:"",rc:"",nif:"",nis:"",art:"",rib:"",bq:"",tva:19,ret:5,items:[],adj:{},done:true,sit:1}}
 function setMode(m){S.mode=m;S.del=null;if(typeof licCnt=="function")licCnt("mode-"+m,"Mode "+(m=="bureau"?"Bureau":"Entrepreneur"));go()}
 function np(){npj()}

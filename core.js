@@ -35,7 +35,7 @@ const P=()=>S.projects.find(p=>p.id===S.cur);
 const lockSit=p=>{const d=(p&&p.dgdSit)||{},v=Object.keys((p&&p.dgdv)||{}).map(k=>d[k]||0);return v.length?Math.max(...v):0};
 const projLocked=p=>!!(p&&p.dgdv&&Object.keys(p.dgdv).length);
 /* Fin d’attachements : seulement après le DGD de clôture (avenant n°5). Après un avenant ordinaire, la saisie reste ouverte. */
-const finAtt=p=>!!(p&&p.dgdv&&p.dgdv[5]);
+const finAtt=p=>!!(p&&((p.dgdv&&p.dgdv[5])||p.fin));
 /* Intitulé de la colonne « Marché » : « Marché + avenant n°… » après le dernier avenant ordinaire validé */
 const mLbl=p=>{const k=Object.keys((p&&p.dgdv)||{}).map(Number).filter(x=>x<5);return k.length?"Marché + avenant n°"+String(Math.max(...k)).padStart(2,"0"):"Marché"};
 /* Article retiré du nouveau devis (aucune quantité réalisée à la validation d’un DGD) : ligne masquée dans l’attachement et le décompte */

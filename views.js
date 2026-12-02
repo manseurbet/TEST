@@ -206,7 +206,7 @@ const dgdOk=p=>!!(p&&p.dgdv&&p.dgdv[p.avn||1]);
 function dgdV(p){return dgdOk(p)?`<span style="font-size:13px">🔒 DGD validé le ${p.dgdv[p.avn||1]} : non modifiable.</span>`:`<button class="pri" onclick="dgdVal()">✅ Valider</button>`}
 function freezeAv(p,n){calc(p);p.items.forEach(it=>{it.fz=it.fz||{};it.fz[n]=it.au;it.snap=it.snap||{};it.snap[n]={qm:it.qm,tot:it.tot}});p.dgdSit=p.dgdSit||{};p.dgdSit[n]=p.sit;cpL(p,n).forEach(c=>p.items.push({d:c.d,u:c.u,q:c.q,pu:c.pu,lot:c.lot||"",n:c.n||"",m:Array(12).fill(0),av:[],fz:{},origin:n,rz:{from:p.sit,q:c.q}}));p.dgdv=p.dgdv||{};p.dgdv[n]=new Date().toLocaleDateString("fr-FR")}
 function unfreezeAv(p,n){if(!p.dgdv||!p.dgdv[n])return;delete p.dgdv[n];if(p.dgdSit)delete p.dgdSit[n];p.items=p.items.filter(it=>it.origin!==n);p.items.forEach(it=>{if(it.fz)delete it.fz[n];if(it.snap)delete it.snap[n]})}
-function dgdVal(){const p=P();if(!p||dgdOk(p))return;const n=p.avn||1;freezeAv(p,n);save();go()}
+function dgdVal(){const p=P();if(!p||dgdOk(p))return;const n=p.avn||1;freezeAv(p,n);if(n<5)p.avs=Math.max(p.avs||0,n);save();go()}
 function selD(p){const n=p.avn||1,dv=p.dgdv||{};return `<div class="card row np"><label style="width:200px">DGD n°<select onchange="gdn(+this.value)">${[1,2,3,4].map(i=>`<option value="${i}" ${i==n?"selected":""} ${i==1||dv[i-1]||i==n?"":"disabled"}>${i}${dv[i]?" ✓":""}</option>`).join("")}</select></label></div>`}
 function gdn(v){const p=P();p.avn=v;S.msg="";CM=false;CAND=[];go()}
 function vDgd(p){calc(p);const T=[0,0,0,0],G={};

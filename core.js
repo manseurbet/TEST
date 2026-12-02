@@ -38,6 +38,8 @@ const projLocked=p=>!!(p&&p.dgdv&&Object.keys(p.dgdv).length);
 const finAtt=p=>!!(p&&p.dgdv&&p.dgdv[5]);
 /* Intitulé de la colonne « Marché » : « Marché + avenant n°… » après le dernier avenant ordinaire validé */
 const mLbl=p=>{const k=Object.keys((p&&p.dgdv)||{}).map(Number).filter(x=>x<5);return k.length?"Marché + avenant n°"+String(Math.max(...k)).padStart(2,"0"):"Marché"};
+/* Article retiré du nouveau devis (aucune quantité réalisée à la validation d’un DGD) : ligne masquée dans l’attachement et le décompte */
+const gone=it=>!it.qm&&!it.raw&&Object.keys(it.fz||{}).length>0;
 function mk(name){return{id:Date.now(),name,moa:"",ent:"",gar:"caution",contrat:"",objet:"",montant:0,doit:"",adr:"",rc:"",nif:"",nis:"",art:"",rib:"",bq:"",tva:19,ret:5,items:[],adj:{},done:true,sit:1}}
 function setMode(m){S.mode=m;S.del=null;if(typeof licCnt=="function")licCnt("mode-"+m,"Mode "+(m=="bureau"?"Bureau":"Entrepreneur"));go()}
 function np(){npj()}

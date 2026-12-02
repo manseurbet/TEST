@@ -56,7 +56,7 @@ function calc(p){const n=p.sit,r={prev:0,mois:0,cum:0,mi:0,avm:0,mk:0,real:0,pv:
 p.items.forEach(it=>{IT(it);const t=x=>tz(it,x),sum=k=>t(it.m.slice(0,k).reduce((a,b)=>a+t(b),0)+(it.rz&&k>it.rz.from?it.rz.q:0)),tot=sum(12),pl=t(Math.max(tot-it.qm,0)),mn=p.done?t(Math.max(it.qm-tot,0)):0;
 it.qa=t(it.qm+pl-mn);it.au=t(pl-mn);
 const cap=k=>Math.min(sum(k),it.qm),pr=cap(n-1),cu=cap(n);
-Object.assign(it,{pr,cu,mo:t(cu-pr),tot,rawp:sum(n-1),raw:sum(n),mr:it.m[n-1]||0});
+Object.assign(it,{pr,cu,mo:t(cu-pr),tot,rawp:sum(n-1)+(it.rz&&n-1===it.rz.from?it.rz.q:0),raw:sum(n),mr:it.m[n-1]||0});
 r.mi+=Mt(it,it.q);r.mm+=Mq(it);r.avm+=ta(Mq(it)-Mt(it,it.q));r.mk+=Mt(it,it.qa);r.prev+=Mp(it);r.mois+=Mm(it);r.cum+=Mc(it);r.real+=Mt(it,Math.min(tot,it.qa));r.pv+=ta(Mt(it,it.qm+pl)-Mq(it));r.mv+=mn?ta(Mq(it)-Mt(it,it.qm-mn)):0});
 Object.keys(r).forEach(k=>r[k]=ta(r[k]));
 return r}

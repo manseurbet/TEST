@@ -54,6 +54,8 @@ function si(i,k,v){if(projLocked(P()))return;P().items[i][k]=v;go()}
 function sm(i,v){const p=P();if((p.val&&p.val[p.sit])||p.sit<=lockSit(p)||finAtt(p))return;p.items[i].m[p.sit-1]=v;go()}
 function sa(k,v){const p=P();if(p.sit<=lockSit(p)||finAtt(p))return;(p.adj[p.sit]=p.adj[p.sit]||{av:0,pen:0})[k]=v;go()}
 const IT=it=>{it.av=it.av||[];while(it.av.length<12)it.av.push(0);const t=x=>tz(it,x);const p0=P(),s0=p0?(p0.sit||1):1,ds=(p0&&p0.dgdSit)||{};it.qm=t(t(it.q)+Object.keys(it.fz||{}).filter(k=>(ds[k]||0)<s0).reduce((a,k)=>a+t(it.fz[k]),0));it.qa=it.qm;return it};
+/* Ligne d’avenant n : article d’origine ajusté par cet avenant (pr = base avant, nq = après). Un complément de l’avenant n n’est ni supplémentaire ni diminution : il est dans « Travaux complémentaires ». */
+const avPN=(it,n,au)=>{const t=x=>tz(it,x),sn=it.snap&&it.snap[n];if(it.origin===n)return{pr:0,nq:0};if(sn)return{pr:t(sn.qm),nq:t(sn.tot)};const pr=t(t(it.q)+it.av.slice(0,n-1).reduce((a,b)=>a+t(b),0));return{pr,nq:t(au?it.qa:pr+t(it.av[n-1]||0))}};
 function calc(p){const n=p.sit,r={prev:0,mois:0,cum:0,mi:0,avm:0,mk:0,real:0,pv:0,mv:0,mm:0};
 p.items.forEach(it=>{IT(it);const t=x=>tz(it,x),sum=k=>t(it.m.slice(0,k).reduce((a,b)=>a+t(b),0)),tot=sum(12),pl=t(Math.max(tot-it.qm,0)),mn=p.done?t(Math.max(it.qm-tot,0)):0;
 it.qa=t(it.qm+pl-mn);it.au=t(pl-mn);
@@ -61,7 +63,7 @@ it.qa=t(it.qm+pl-mn);it.au=t(pl-mn);
 const sr=k=>t(it.m.slice(0,k).reduce((a,b)=>a+t(b),0));
 const cap=k=>Math.min(sum(k),it.qm),pr=cap(n-1),cu=cap(n);
 Object.assign(it,{pr,cu,mo:t(cu-pr),tot,rawp:sr(n-1),raw:sr(n),mr:it.m[n-1]||0});
-r.mi+=Mt(it,it.q);r.mm+=Mq(it);r.avm+=ta(Mq(it)-Mt(it,it.q));r.mk+=Mt(it,it.qa);r.prev+=Mp(it);r.mois+=Mm(it);r.cum+=Mc(it);r.real+=Mt(it,Math.min(tot,it.qa));r.pv+=ta(Mt(it,it.qm+pl)-Mq(it));r.mv+=mn?ta(Mq(it)-Mt(it,it.qm-mn)):0});
+r.mi+=it.origin?0:Mt(it,it.q);r.mm+=Mq(it);r.avm+=ta(Mq(it)-Mt(it,it.q));r.mk+=Mt(it,it.qa);r.prev+=Mp(it);r.mois+=Mm(it);r.cum+=Mc(it);r.real+=Mt(it,Math.min(tot,it.qa));r.pv+=ta(Mt(it,it.qm+pl)-Mq(it));r.mv+=mn?ta(Mq(it)-Mt(it,it.qm-mn)):0});
 Object.keys(r).forEach(k=>r[k]=ta(r[k]));
 return r}
 const fp=x=>fmt(x);

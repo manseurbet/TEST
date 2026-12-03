@@ -177,7 +177,7 @@ function cpS(i,k,v){const p=P();if((p.cpImp&&p.cpImp[p.avn||1])||dgdOk(p)||finAt
 function cpD(i){const p=P();if((p.cpImp&&p.cpImp[p.avn||1])||dgdOk(p)||finAtt(p))return;cpL(p,p.avn||1).splice(i,1);go()}
 function cpUnlock(){const p=P(),n=p.avn||1;if(dgdOk(p))return;if(p.cp)delete p.cp[n];if(p.cpImp)delete p.cpImp[n];S.msg="";go()}
 function vAv(p){if(isClot(p,p.avn||1))return selA(p)+clotCard(p);if(!(p.dgdv&&p.dgdv[p.avn||1]))return selA(p)+`<div class="card np"><p>Validez le DGD n° ${p.avn||1} pour générer l’avenant n° ${p.avn||1}.</p></div>`;const r=calc(p),n=p.avn||1,ln=Math.max(0,...p.items.flatMap(it=>it.av.map((x,k)=>x?k+1:0))),au=n==Math.max(n,ln),R6=x=>Math.round(x*1e6)/1e6;
-let prT=0;const L=p.items.map((it,i)=>{const t=x=>tz(it,x),sn=it.snap&&it.snap[n];let pr,nq;if(sn&&it.origin!==n){pr=t(sn.qm);nq=t(sn.tot)}else{pr=t(t(it.q)+it.av.slice(0,n-1).reduce((a,b)=>a+t(b),0));nq=t(au?it.qa:pr+t(it.av[n-1]||0))}prT=ta(prT+Mt(it,pr));return{it,i,d:t(nq-pr),v:ta(Mt(it,nq)-Mt(it,pr))}});
+let prT=0;const L=p.items.map((it,i)=>{const t=x=>tz(it,x),{pr,nq}=avPN(it,n,au);prT=ta(prT+Mt(it,pr));return{it,i,d:t(nq-pr),v:ta(Mt(it,nq)-Mt(it,pr))}});
 const pg=sg=>{const ls=L.filter(x=>sg*x.d>1e-9),sl=lot=>ls.filter(y=>y.it.lot===lot).reduce((a,y)=>ta(a+sg*y.v),0);let T=0;
 const rows=ls.map((x,j)=>{const it=x.it,q=sg*x.d,m=sg*x.v,pv=ls[j-1],nx=ls[j+1];T=ta(T+m);
 return(it.lot&&(!pv||pv.it.lot!==it.lot)?`<tr><td colspan="6"><b>${esc(it.lot)}</b></td></tr>`:"")+`<tr><td class="s1">${esc(it.n||"")}</td><td class="ds s2"><div class="dz">${esc(it.d)}</div></td><td>${esc(it.u)}</td>${Q(it,q)}<td class="r">${fmt(it.pu)}</td><td class="r">${fp(m)}</td></tr>`+(it.lot&&(!nx||nx.it.lot!==it.lot)?`<tr class="tot"><td colspan="5">TOTAL ${esc(it.lot)}</td><td class="r">${fp(sl(it.lot))}</td></tr>`:"")}).join("")||`<tr><td colspan="6"><i>Aucun article.</i></td></tr>`;
@@ -185,7 +185,7 @@ return{rows,T}};
 const A=pg(1),B=pg(-1),F=(l,v)=>`<tr class="tot"><td colspan="5">${l}</td><td class="r">${fp(v)}</td></tr>`,
 th=`<tr><th class="s1">CODE</th><th class="s2">DÉSIGNATION DES OUVRAGES</th><th>U</th><th class="r">Quantité</th><th class="r">P-U</th><th class="r">Montant</th></tr>`,
 hh=t=>`${hdr(p)}<b>${AVL(n,isClot(p,n))} : ${t}</b>`,
-nv=ta(prT+cpP(p,n)+A.T+cpT(p,n)-B.T),Rc=(l,v,c)=>`<tr class="${c||""}"><td>${l}</td><td class="r">${fp(v)}</td></tr>`;
+nv=ta(prT+A.T+cpT(p,n)-B.T),Rc=(l,v,c)=>`<tr class="${c||""}"><td>${l}</td><td class="r">${fp(v)}</td></tr>`;
 const cc=cpL(p,n),CT=cpT(p,n),
 ccard=(CM?chkBox():"")+cpBlock(p,n,"Travaux complémentaires"),
 cpg=`<div class="card sc pgb">${hh("TRAVAUX COMPLÉMENTAIRES")}<table style="margin-top:6px">${th}${cc.map((c,i)=>cpH(cc,i,6)+`<tr><td class="s1">${esc(c.n||"")}</td><td class="ds s2"><div class="dz">${esc(c.d)}</div></td><td>${esc(c.u)}</td>${Q(c,c.q)}<td class="r">${fmt(c.pu)}</td><td class="r">${fp(cpM(c))}</td></tr>`).join("")||`<tr><td colspan="6"><i>Aucun article.</i></td></tr>`}${F("TOTAL EN HT",CT)}${F("TVA "+p.tva+" %",TVx(CT,p.tva))}${F("TOTAL EN TTC",TT(CT,p.tva))}</table><p>Arrêté le montant des travaux complémentaires à la somme de (en TTC) :<br><b>${lettres(TT(CT,p.tva),1)}</b></p></div>`;
@@ -193,7 +193,7 @@ return selA(p)+`<div class="card np"><label style="flex-direction:row;align-item
 <div class="card sc">${hh("TRAVAUX SUPPLÉMENTAIRES")}<table style="margin-top:6px">${th}${A.rows}${F("TOTAL EN HT",A.T)}${F("TVA "+p.tva+" %",TVx(A.T,p.tva))}${F("TOTAL EN TTC",TT(A.T,p.tva))}</table><p>Arrêté le montant des travaux supplémentaires à la somme de (en TTC) :<br><b>${lettres(TT(A.T,p.tva),1)}</b></p></div>
 <div class="card sc pgb">${hh("TRAVAUX EN DIMINUTION")}<table style="margin-top:6px">${th}${B.rows}${F("TOTAL EN HT",B.T)}${F("TVA "+p.tva+" %",TVx(B.T,p.tva))}${F("TOTAL EN TTC",TT(B.T,p.tva))}</table><p>Arrêté le montant des travaux en diminution à la somme de (en TTC) :<br><b>${lettres(TT(B.T,p.tva),1)}</b></p></div>
 ${cpg}
-<div class="card sc pgb">${hh("RÉCAPITULATIF")}<table style="margin-top:6px">${Rc("MONTANT DU MARCHÉ INITIAL EN HT",r.mi)}${n>1?Rc((isClot(p,n)?"Montant du marché avant l’avenant de clôture":"Montant du marché avant l’avenant n° "+n)+" ( HT )",ta(prT+cpP(p,n))):""}${Rc("+ Travaux supplémentaires ( HT )",A.T)}${Rc("+ Travaux complémentaires ( HT )",cpT(p,n))}${Rc("− Travaux en diminution ( HT )",B.T)}${Rc("NOUVEAU MONTANT DU MARCHÉ EN HT",nv,"tot")}${Rc("TVA "+p.tva+" %",TVx(nv,p.tva))}${Rc("NOUVEAU MONTANT DU MARCHÉ EN TTC",TT(nv,p.tva),"tot")}</table><p>Arrêté le nouveau montant du marché à la somme de (en TTC) :<br><b>${lettres(TT(nv,p.tva),1)}</b></p></div>
+<div class="card sc pgb">${hh("RÉCAPITULATIF")}<table style="margin-top:6px">${Rc("MONTANT DU MARCHÉ INITIAL EN HT",r.mi)}${n>1?Rc((isClot(p,n)?"Montant du marché avant l’avenant de clôture":"Montant du marché avant l’avenant n° "+n)+" ( HT )",ta(prT)):""}${Rc("+ Travaux supplémentaires ( HT )",A.T)}${Rc("+ Travaux complémentaires ( HT )",cpT(p,n))}${Rc("− Travaux en diminution ( HT )",B.T)}${Rc("NOUVEAU MONTANT DU MARCHÉ EN HT",nv,"tot")}${Rc("TVA "+p.tva+" %",TVx(nv,p.tva))}${Rc("NOUVEAU MONTANT DU MARCHÉ EN TTC",TT(nv,p.tva),"tot")}</table><p>Arrêté le nouveau montant du marché à la somme de (en TTC) :<br><b>${lettres(TT(nv,p.tva),1)}</b></p></div>
 ${ndCard(p)}
 <div class="row np">${PB()}</div>`}
 function aa(){P().items.push({n:"",d:"Nouvel article (avenant)",u:"u",q:0,pu:0,lot:"",m:Array(12).fill(0),av:[0,0,0]});go()}
@@ -242,7 +242,7 @@ q.items.forEach(it=>{const k=it.lot||"Sans lot",o=g[k]=g[k]||[0,0,0,0];o[0]=ta(o
 return{cum:r.cum,prev:r.prev,g,T1,T2,br,T4,ht,tva,ttc,rt,pen:S0.pen,net,cau,ret}}finally{q.sit=s0;calc(q)}};
 const gnav=c=>`<div class="row np" style="margin:0 0 8px">${[["g","Décompte","recapg"],["s","Situation","recaps"],["a","Avenants","recapa"],["d","DGD","recapd"]].map(([k,l,t])=>`<button class="${k==c?"pri":""}" onclick="go('${t}')">${l}</button>`).join("")}</div>`;
 const avNums=(q,n)=>{calc(q);const ln=Math.max(0,...q.items.flatMap(it=>it.av.map((x,k)=>x?k+1:0))),au=n==Math.max(n,ln),A={},B={};let TA=0,TB=0,prT=0;
-q.items.forEach(it=>{const t=x=>tz(it,x),pr=t(t(it.q)+it.av.slice(0,n-1).reduce((a,b)=>a+t(b),0)),nq=t(au?it.qa:pr+t(it.av[n-1]||0)),d=t(nq-pr),k=it.lot||"Sans lot";prT=ta(prT+Mt(it,pr));if(d>1e-9){const m=ta(Mt(it,nq)-Mt(it,pr));A[k]=ta((A[k]||0)+m);TA=ta(TA+m)}else if(d<-1e-9){const m=ta(Mt(it,pr)-Mt(it,nq));B[k]=ta((B[k]||0)+m);TB=ta(TB+m)}});
+q.items.forEach(it=>{const t=x=>tz(it,x),{pr,nq}=avPN(it,n,au),d=t(nq-pr),k=it.lot||"Sans lot";prT=ta(prT+Mt(it,pr));if(d>1e-9){const m=ta(Mt(it,nq)-Mt(it,pr));A[k]=ta((A[k]||0)+m);TA=ta(TA+m)}else if(d<-1e-9){const m=ta(Mt(it,pr)-Mt(it,nq));B[k]=ta((B[k]||0)+m);TB=ta(TB+m)}});
 const C={};cpL(q,n).forEach(c=>{const k=(c.n?c.n+" – ":"")+c.d,m=cpM(c);C[k]=ta((C[k]||0)+m)});return{A,B,C,TA,TB,TC:cpT(q,n),prT:ta(prT+cpP(q,n))}};
 
 /* ================================================================

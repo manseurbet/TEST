@@ -61,7 +61,8 @@ p.items.forEach(it=>{IT(it);const t=x=>tz(it,x),sum=k=>t(it.m.slice(0,k).reduce(
 it.qa=t(it.qm+pl-mn);it.au=t(pl-mn);
 /* cumul affiché de l’attachement : seulement les quantités réellement saisies (un complément non exécuté n’apparaît pas dans le précédent ni dans le cumulé) */
 const sr=k=>t(it.m.slice(0,k).reduce((a,b)=>a+t(b),0));
-const cap=k=>Math.min(sum(k),it.qm),pr=cap(n-1),cu=cap(n);
+const qmAt=k=>t(t(it.q)+Object.keys(it.fz||{}).filter(j=>((p.dgdSit||{})[j]||0)<k).reduce((a,j)=>a+t(it.fz[j]),0));
+const cap=k=>Math.min(sum(k),qmAt(k)),pr=cap(n-1),cu=cap(n);
 Object.assign(it,{pr,cu,mo:t(cu-pr),tot,rawp:sr(n-1),raw:sr(n),mr:it.m[n-1]||0});
 r.mi+=it.origin?0:Mt(it,it.q);r.mm+=Mq(it);r.avm+=ta(Mq(it)-Mt(it,it.q));r.mk+=Mt(it,it.qa);r.prev+=Mp(it);r.mois+=Mm(it);r.cum+=Mc(it);r.real+=Mt(it,Math.min(tot,it.qa));r.pv+=ta(Mt(it,it.qm+pl)-Mq(it));r.mv+=mn?ta(Mq(it)-Mt(it,it.qm-mn)):0});
 Object.keys(r).forEach(k=>r[k]=ta(r[k]));

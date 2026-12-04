@@ -46,7 +46,7 @@ function mk(name){return{id:Date.now(),name,moa:"",ent:"",gar:"caution",contrat:
 function setMode(m){S.mode=m;S.del=null;if(typeof licCnt=="function")licCnt("mode-"+m,"Mode "+(m=="bureau"?"Bureau":"Entrepreneur"));go()}
 function np(){npj()}
 function dp(){if(S.del==S.cur){S.projects=S.projects.filter(x=>x.id!=S.cur);S.cur=S.projects[0]?S.projects[0].id:null;S.del=null}else S.del=S.cur;go()}
-function go(t){if(t){if(t=="infos"&&S.tab!="infos")S.prev=S.tab;S.tab=t;S.msg="";S.bm="";S.sm="";if(t!="projets")S.nw=false;const q=S.cur&&S.projects.find(x=>x.id==S.cur);if(q&&/^(devis|attachement|decompte|situation|avenants|dgd)$/.test(t))q.lt=t}save();render()}
+function go(t){if(t){if(t!=S.tab)S.hist=S.tab;if(t=="infos"&&S.tab!="infos")S.prev=S.tab;S.tab=t;S.msg="";S.bm="";S.sm="";if(t!="projets")S.nw=false;const q=S.cur&&S.projects.find(x=>x.id==S.cur);if(q&&/^(devis|attachement|decompte|situation|avenants|dgd)$/.test(t))q.lt=t}save();render()}
 function set(k,v){P()[k]=v;go()}
 function ai(){if(projLocked(P()))return;P().items.push({d:"",u:"m²",q:0,pu:0,m:Array(12).fill(0),av:[0,0,0]});go()}
 function di(i){if(projLocked(P()))return;P().items.splice(i,1);go()}
